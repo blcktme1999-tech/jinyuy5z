@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陪診大家庭 — 專業陪診服務 | 招募醫療陪診員</title>
+  <meta name="description" content="陪診大家庭提供專業陪診服務，結合醫療背景人員，陪伴您或您的家人安心就醫。現正招募具醫療工作經驗的陪診員加入我們的大家庭。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-50:  #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-400: #2dd4bf;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --teal-800: #115e59;
+      --teal-900: #134e4a;
+      --warm-50:  #fdf8f6;
+      --warm-100: #f5ede8;
+      --warm-200: #e8d5cc;
+      --neutral-50:  #fafafa;
+      --neutral-100: #f4f4f5;
+      --neutral-200: #e4e4e7;
+      --neutral-500: #71717a;
+      --neutral-700: #3f3f46;
+      --neutral-900: #18181b;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+      --shadow-md: 0 4px 12px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,.12), 0 4px 12px rgba(0,0,0,.08);
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--neutral-900);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--teal-700);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 20px; font-weight: 700;
+    }
+    .nav-logo .logo-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-700));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 20px;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--neutral-700);
+      font-size: 14px; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--teal-600); }
+    .nav-cta {
+      background: var(--teal-600); color: white;
+      padding: 9px 22px; border-radius: 8px;
+      text-decoration: none; font-size: 14px; font-weight: 600;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--teal-700); transform: translateY(-1px); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { width: 24px; height: 2px; background: var(--neutral-700); border-radius: 2px; }
+
+    /* ─── HERO ─── */
+    #hero {
+      margin-top: 64px;
+      position: relative; overflow: hidden;
+      min-height: 88vh;
+      display: flex; align-items: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://api.kuse.ai/api/folder/v1/file/ccecacaa369c6e9a32b176615da22e3f5bc72ac54f8d3f299df7f693c1e34ac3_7183764.jpeg');
+      background-size: cover; background-position: center;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg,
+        rgba(10,60,55,.80) 0%,
+        rgba(10,60,55,.55) 50%,
+        rgba(0,0,0,.10) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 80px 8%;
+      max-width: 680px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.18); backdrop-filter: blur(8px);
+      color: #ccfbf1; border: 1px solid rgba(255,255,255,.25);
+      padding: 6px 14px; border-radius: 100px;
+      font-size: 13px; font-weight: 500; margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '✦'; font-size: 10px; }
+    .hero-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 700; color: white;
+      line-height: 1.25; margin-bottom: 20px;
+    }
+    .hero-title em { color: var(--teal-200); font-style: normal; }
+    .hero-subtitle {
+      color: rgba(255,255,255,.85);
+      font-size: clamp(15px, 1.8vw, 18px);
+      margin-bottom: 40px; max-width: 520px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal-400); color: var(--teal-900);
+      padding: 14px 30px; border-radius: 10px;
+      text-decoration: none; font-size: 15px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: #5eead4; transform: translateY(-2px); }
+    .btn-outline-white {
+      border: 2px solid rgba(255,255,255,.6); color: white;
+      padding: 14px 30px; border-radius: 10px;
+      text-decoration: none; font-size: 15px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.12); border-color: white; }
+
+    .hero-stats {
+      position: absolute; bottom: 40px; right: 8%; z-index: 2;
+      display: flex; gap: 24px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,.15); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: 16px 24px; border-radius: var(--radius);
+      text-align: center; color: white;
+    }
+    .stat-number {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 28px; font-weight: 700; color: var(--teal-200);
+    }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,.75); margin-top: 2px; }
+
+    /* ─── SECTION COMMONS ─── */
+    section { padding: 80px 8%; }
+    .section-label {
+      display: inline-block;
+      color: var(--teal-600); font-size: 12px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 700; color: var(--neutral-900);
+      line-height: 1.3; margin-bottom: 16px;
+    }
+    .section-desc {
+      color: var(--neutral-500); font-size: 16px;
+      max-width: 560px; margin-bottom: 48px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--warm-50); }
+    .about-inner { display: flex; gap: 60px; align-items: center; }
+    .about-text { flex: 1; }
+    .about-image { flex: 1; }
+    .about-image img {
+      width: 100%; border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .about-pillars { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .pillar {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: white; padding: 16px 20px; border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .pillar-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--teal-50); color: var(--teal-600);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .pillar h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .pillar p { font-size: 13px; color: var(--neutral-500); }
+
+    /* ─── SERVICES ─── */
+    #services { background: white; }
+    .service-card {
+      background: var(--neutral-50); border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-lg); padding: 32px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-700));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 18px; font-weight: 700; margin-bottom: 10px;
+    }
+    .service-card p { font-size: 14px; color: var(--neutral-500); line-height: 1.8; }
+    .service-tag {
+      display: inline-block; margin-top: 16px;
+      background: var(--teal-50); color: var(--teal-700);
+      padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600;
+    }
+
+    /* ─── JOIN / RECRUIT ─── */
+    #join {
+      background: linear-gradient(135deg, var(--teal-800) 0%, var(--teal-900) 100%);
+      color: white;
+    }
+    #join .section-title { color: white; }
+    #join .section-desc { color: rgba(255,255,255,.7); max-width: 640px; }
+    .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .join-steps { display: flex; flex-direction: column; gap: 20px; }
+    .step {
+      display: flex; gap: 16px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+      padding: 20px 24px; border-radius: var(--radius);
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--teal-400); color: var(--teal-900);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+    .step h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .step p { font-size: 13px; color: rgba(255,255,255,.65); }
+    .join-form-box {
+      background: white; border-radius: var(--radius-lg);
+      padding: 36px; box-shadow: var(--shadow-lg);
+    }
+    .join-form-box h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 22px; color: var(--neutral-900);
+      margin-bottom: 6px;
+    }
+    .join-form-box p { font-size: 13px; color: var(--neutral-500); margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--neutral-700); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 14px;
+      border: 1.5px solid var(--neutral-200); border-radius: 8px;
+      font-family: inherit; font-size: 14px; color: var(--neutral-900);
+      outline: none; transition: border-color .2s;
+      background: var(--neutral-50);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--teal-500);
+      background: white;
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-submit {
+      width: 100%; padding: 13px;
+      background: var(--teal-600); color: white;
+      border: none; border-radius: 8px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: background .2s;
+    }
+    .form-submit:hover { background: var(--teal-700); }
+    .line-cta {
+      display: flex; align-items: center; gap: 10px;
+      background: #06C755; color: white;
+      padding: 13px 20px; border-radius: 8px;
+      text-decoration: none; font-size: 15px; font-weight: 700;
+      margin-top: 12px; justify-content: center;
+      transition: background .2s;
+    }
+    .line-cta:hover { background: #05a847; }
+    .line-cta svg { width: 22px; height: 22px; fill: white; }
+
+    /* ─── QUALIFICATIONS ─── */
+    #qualifications { background: var(--warm-50); }
+    .qual-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .qual-card {
+      background: white; border-radius: var(--radius);
+      padding: 28px; border: 1px solid var(--neutral-200);
+      box-shadow: var(--shadow-sm);
+    }
+    .qual-card .q-icon { font-size: 28px; margin-bottom: 14px; }
+    .qual-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--teal-800); }
+    .qual-card ul { list-style: none; }
+    .qual-card ul li {
+      font-size: 13px; color: var(--neutral-500);
+      padding: 4px 0; border-bottom: 1px dashed var(--neutral-200);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .qual-card ul li:last-child { border-bottom: none; }
+    .qual-card ul li::before { content: '✓'; color: var(--teal-500); font-weight: 700; }
+
+    /* ─── BENEFITS ─── */
+    #benefits { background: white; }
+    .benefit-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .benefit-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px; background: var(--teal-50);
+      border-radius: var(--radius); border: 1px solid var(--teal-100);
+    }
+    .benefit-item .b-icon {
+      font-size: 24px; flex-shrink: 0; margin-top: 2px;
+    }
+    .benefit-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--teal-800); }
+    .benefit-item p { font-size: 13px; color: var(--neutral-500); }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--neutral-50); }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial-card {
+      background: white; border-radius: var(--radius-lg);
+      padding: 28px; box-shadow: var(--shadow-sm);
+      border: 1px solid var(--neutral-200);
+    }
+    .testimonial-card .stars { color: #f59e0b; font-size: 16px; margin-bottom: 12px; }
+    .testimonial-card .quote { font-size: 14px; color: var(--neutral-700); line-height: 1.8; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 16px;
+    }
+    .author-info .name { font-size: 14px; font-weight: 700; }
+    .author-info .role { font-size: 12px; color: var(--neutral-500); }
+
+    /* ─── FAQ ─── */
+    #faq { background: white; }
+    .faq-inner { max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--neutral-200);
+      padding: 20px 0;
+    }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; gap: 16px;
+    }
+    .faq-q h4 { font-size: 15px; font-weight: 600; color: var(--neutral-900); }
+    .faq-toggle {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--teal-50); color: var(--teal-600);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 300; flex-shrink: 0;
+      transition: background .2s, transform .2s;
+    }
+    .faq-item.open .faq-toggle { background: var(--teal-600); color: white; transform: rotate(45deg); }
+    .faq-a {
+      font-size: 14px; color: var(--neutral-500);
+      max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .25s;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding-top: 12px; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--warm-50); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contact-info h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 26px; margin-bottom: 16px;
+    }
+    .contact-info p { color: var(--neutral-500); font-size: 15px; margin-bottom: 28px; }
+    .contact-items { display: flex; flex-direction: column; gap: 14px; }
+    .contact-item {
+      display: flex; gap: 12px; align-items: center;
+      background: white; padding: 14px 18px; border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .c-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--teal-50); color: var(--teal-600);
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .contact-item span { font-size: 14px; font-weight: 500; }
+    .contact-form-box {
+      background: white; border-radius: var(--radius-lg);
+      padding: 36px; box-shadow: var(--shadow-md);
+    }
+    .contact-form-box h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 22px; margin-bottom: 24px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--neutral-900); color: rgba(255,255,255,.7);
+      padding: 48px 8% 28px;
+    }
+    .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand .logo { color: white; font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    .footer-brand p { font-size: 13px; line-height: 1.8; }
+    .footer-col h4 { color: white; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li a { color: rgba(255,255,255,.6); text-decoration: none; font-size: 13px; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--teal-400); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px;
+    }
+
+    /* ─── FLOATING LINE BUTTON ─── */
+    .float-line {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #06C755; box-shadow: 0 4px 20px rgba(6,199,85,.4);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+    }
+    .float-line:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(6,199,85,.5); }
+    .float-line svg { width: 30px; height: 30px; fill: white; }
+    .float-tooltip {
+      position: absolute; right: 70px; top: 50%;
+      transform: translateY(-50%);
+      background: var(--neutral-900); color: white;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .float-line:hover .float-tooltip { opacity: 1; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .grid-3, .qual-cards, .testimonial-grid { grid-template-columns: 1fr 1fr; }
+      .join-grid, .contact-inner, .about-inner { grid-template-columns: 1fr; gap: 32px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .hero-stats { display: none; }
+      .benefit-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .grid-3, .qual-cards, .testimonial-grid, .grid-2 { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      section { padding: 60px 6%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="logo-icon">🏥</div>
+    陪診大家庭
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">關於我們</a></li>
+    <li><a href="#services">服務項目</a></li>
+    <li><a href="#join">加入我們</a></li>
+    <li><a href="#qualifications">加入條件</a></li>
+    <li><a href="#faq">常見問題</a></li>
+    <li><a href="#contact">聯絡我們</a></li>
+  </ul>
+  <a href="https://line.me/ti/p/VqdhzGY5_z" target="_blank" class="nav-cta">💬 立即諮詢</a>
+  <div class="nav-hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">專業醫療陪診平台 · 現正招募</div>
+    <h1 class="hero-title">
+      讓每一次就醫<br />都有<em>專業的陪伴</em>
+    </h1>
+    <p class="hero-subtitle">
+      陪診大家庭由具備醫療工作經驗的專業人員組成，提供全程陪診服務，守護您與家人的就醫安全。我們正在招募更多醫療背景的夥伴加入！
+    </p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">🤝 成為陪診員</a>
+      <a href="#services" class="btn-outline-white">了解服務 →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">服務案例</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">醫療背景人員</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">24h</div>
+      <div class="stat-label">快速媒合</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <span class="section-label">關於我們</span>
+      <h2 class="section-title">陪診大家庭<br />守護每一位就醫者</h2>
+      <p style="color: var(--neutral-500); font-size: 15px; margin-bottom: 24px;">
+        陪診大家庭成立的初衷，是希望讓每一位需要就醫的人，都能獲得專業、溫暖的陪伴。我們的陪診員皆具備醫療相關工作背景，能在就醫過程中提供實質協助，讓患者與家屬真正安心。
+      </p>
+      <p style="color: var(--neutral-500); font-size: 15px; margin-bottom: 32px;">
+        無論是獨居長者、行動不便者、或需要有人協助溝通病情的患者，我們都能提供量身定制的陪診服務，成為您就醫路上最可靠的夥伴。
+      </p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🩺</div>
+          <div>
+            <h4>醫療專業背景</h4>
+            <p>所有陪診員皆具備護理、醫療或照護相關工作經驗</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">💛</div>
+          <div>
+            <h4>溫暖人性化服務</h4>
+            <p>以同理心陪伴患者，提供情緒支持與實質協助</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🔒</div>
+          <div>
+            <h4>安全可信賴</h4>
+            <p>嚴格篩選陪診員，確保服務品質與患者隱私安全</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image">
+      <img src="https://api.kuse.ai/api/folder/v1/file/ccecacaa369c6e9a32b176615da22e3f5bc72ac54f8d3f299df7f693c1e34ac3_7183764.jpeg" alt="陪診大家庭專業陪診服務" />
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div style="text-align: center; margin-bottom: 48px;">
+    <span class="section-label">服務項目</span>
+    <h2 class="section-title" style="margin-bottom: 12px;">我們提供的陪診服務</h2>
+    <p class="section-desc" style="margin: 0 auto;">全程專業陪伴，從出門到返家，讓就醫過程更安心、更順利</p>
+  </div>
+  <div class="grid-3">
+    <div class="service-card">
+      <div class="service-icon">🏥</div>
+      <h3>門診陪診服務</h3>
+      <p>陪同前往醫院或診所就診，協助掛號、候診、與醫師溝通病情，並記錄醫囑，確保患者充分理解診療內容。</p>
+      <span class="service-tag">最熱門服務</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚑</div>
+      <h3>住院陪伴服務</h3>
+      <p>提供住院期間的陪伴與照護，協助與醫護人員溝通，照料日常生活需求，讓患者與家屬都能安心休息。</p>
+      <span class="service-tag">全天候服務</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💊</div>
+      <h3>用藥指導協助</h3>
+      <p>協助整理醫師開立的藥物，說明用藥注意事項，確保患者正確服藥，避免用藥錯誤的風險。</p>
+      <span class="service-tag">專業指導</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧓</div>
+      <h3>長者就醫陪伴</h3>
+      <p>專為獨居或行動不便的長者提供就醫陪伴服務，從家門到診間全程照料，讓長者安全就醫。</p>
+      <span class="service-tag">長者專屬</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <h3>檢查報告解讀</h3>
+      <p>協助患者理解醫療報告與檢查結果，以淺顯易懂的方式說明，讓患者對自身健康狀況有清楚認識。</p>
+      <span class="service-tag">專業解說</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚗</div>
+      <h3>交通接送協助</h3>
+      <p>協助安排或陪同就醫交通，確保患者安全往返，特別適合行動不便或無家人陪伴的患者。</p>
+      <span class="service-tag">全程服務</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ JOIN / RECRUIT ══ -->
+<section id="join">
+  <span class="section-label" style="color: var(--teal-300);">加入我們</span>
+  <h2 class="section-title" style="margin-bottom: 12px;">招募專業陪診員</h2>
+  <p class="section-desc">
+    您是否具備護理、醫療、照護相關工作經驗？加入陪診大家庭，發揮您的專業，同時獲得彈性工作機會與豐厚報酬。
+  </p>
+  <div class="join-grid">
+    <div>
+      <h3 style="color: white; font-family: 'Noto Serif TC', serif; font-size: 20px; margin-bottom: 20px;">加入流程</h3>
+      <div class="join-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h4>填寫申請表單</h4>
+            <p>提供基本資料與醫療工作經歷，我們將盡快與您聯繫</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h4>資格審核面試</h4>
+            <p>透過線上或面對面面試，了解您的專業背景與服務理念</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h4>培訓與認證</h4>
+            <p>完成我們的陪診服務培訓課程，取得陪診大家庭認證資格</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <h4>開始接案服務</h4>
+            <p>透過平台接受派案，彈性安排工作時間，開始您的陪診職涯</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 32px; padding: 20px; background: rgba(255,255,255,.08); border-radius: var(--radius); border: 1px solid rgba(255,255,255,.15);">
+        <p style="color: rgba(255,255,255,.8); font-size: 14px; margin-bottom: 12px;">📲 有任何問題？直接加我們的 LINE 詢問！</p>
+        <a href="https://line.me/ti/p/VqdhzGY5_z" target="_blank" class="line-cta">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          加入 LINE 官方帳號
+        </a>
+      </div>
+    </div>
+    <div class="join-form-box">
+      <h3>立即申請成為陪診員</h3>
+      <p>填寫以下表單，我們的招募團隊將於 1-2 個工作天內與您聯繫</p>
+      <form onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label>姓名 *</label>
+          <input type="text" placeholder="請輸入您的姓名" required />
+        </div>
+        <div class="form-group">
+          <label>聯絡電話 *</label>
+          <input type="tel" placeholder="請輸入手機號碼" required />
+        </div>
+        <div class="form-group">
+          <label>電子郵件</label>
+          <input type="email" placeholder="請輸入電子郵件" />
+        </div>
+        <div class="form-group">
+          <label>醫療工作背景 *</label>
+          <select required>
+            <option value="">請選擇您的背景</option>
+            <option>護理師 / 護士</option>
+            <option>醫療助理</option>
+            <option>照服員 / 居家服務員</option>
+            <option>物理治療師 / 職能治療師</option>
+            <option>社工 / 醫務社工</option>
+            <option>藥師 / 藥劑師</option>
+            <option>其他醫療相關人員</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>工作年資</label>
+          <select>
+            <option value="">請選擇年資</option>
+            <option>1 年以下</option>
+            <option>1–3 年</option>
+            <option>3–5 年</option>
+            <option>5–10 年</option>
+            <option>10 年以上</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>自我介紹（選填）</label>
+          <textarea placeholder="簡述您的工作經歷與加入動機..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">📩 送出申請</button>
+        <p style="text-align: center; font-size: 12px; color: var(--neutral-500); margin-top: 12px;">或直接透過 LINE 聯繫我們</p>
+        <a href="https://line.me/ti/p/VqdhzGY5_z" target="_blank" class="line-cta">
+          <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          LINE 直接聯繫
+        </a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUALIFICATIONS ══ -->
+<section id="qualifications">
+  <div style="text-align: center; margin-bottom: 48px;">
+    <span class="section-label">加入條件</span>
+    <h2 class="section-title">我們歡迎哪些夥伴加入？</h2>
+    <p class="section-desc" style="margin: 0 auto;">具備以下任一背景的醫療人員，都非常歡迎加入陪診大家庭</p>
+  </div>
+  <div class="qual-cards">
+    <div class="qual-card">
+      <div class="q-icon">👩‍⚕️</div>
+      <h4>護理背景</h4>
+      <ul>
+        <li>護理師 / 護士</li>
+        <li>護佐 / 護理助理</li>
+        <li>助產士</li>
+        <li>手術室護理人員</li>
+      </ul>
+    </div>
+    <div class="qual-card">
+      <div class="q-icon">🏥</div>
+      <h4>醫療輔助人員</h4>
+      <ul>
+        <li>醫療助理</li>
+        <li>藥師 / 藥劑師</li>
+        <li>放射師</li>
+        <li>醫檢師</li>
+      </ul>
+    </div>
+    <div class="qual-card">
+      <div class="q-icon">🤲</div>
+      <h4>照護服務人員</h4>
+      <ul>
+        <li>照服員 / 居服員</li>
+        <li>長照機構工作人員</li>
+        <li>居家照護服務員</li>
+        <li>喘息服務人員</li>
+      </ul>
+    </div>
+    <div class="qual-card">
+      <div class="q-icon">🧘</div>
+      <h4>復健治療人員</h4>
+      <ul>
+        <li>物理治療師</li>
+        <li>職能治療師</li>
+        <li>語言治療師</li>
+        <li>復健助理</li>
+      </ul>
+    </div>
+    <div class="qual-card">
+      <div class="q-icon">💼</div>
+      <h4>醫療社福人員</h4>
+      <ul>
+        <li>醫務社工</li>
+        <li>社會工作師</li>
+        <li>心理師</li>
+        <li>諮商輔導人員</li>
+      </ul>
+    </div>
+    <div class="qual-card">
+      <div class="q-icon">📋</div>
+      <h4>基本條件</h4>
+      <ul>
+        <li>具同理心與耐心</li>
+        <li>良好溝通表達能力</li>
+        <li>責任感強、守時</li>
+        <li>具備基本急救知識</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BENEFITS ══ -->
+<section id="benefits">
+  <div style="text-align: center; margin-bottom: 48px;">
+    <span class="section-label">加入福利</span>
+    <h2 class="section-title">加入陪診大家庭的好處</h2>
+    <p class="section-desc" style="margin: 0 auto;">我們重視每一位夥伴，提供完善的支持與保障</p>
+  </div>
+  <div class="benefit-list">
+    <div class="benefit-item">
+      <div class="b-icon">⏰</div>
+      <div>
+        <h4>彈性工作時間</h4>
+        <p>自由安排接案時間，兼職全職皆可，完美融入您的生活節奏</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="b-icon">💰</div>
+      <div>
+        <h4>優渥薪資報酬</h4>
+        <p>按件計費，收入透明公開，優秀陪診員可享績效獎金</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="b-icon">📚</div>
+      <div>
+        <h4>專業培訓課程</h4>
+        <p>提供完整的陪診服務培訓，持續提升您的專業能力</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="b-icon">🛡️</div>
+      <div>
+        <h4>保險保障完善</h4>
+        <p>執行陪診任務期間提供意外保險，保障您的人身安全</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="b-icon">👥</div>
+      <div>
+        <h4>溫暖團隊支持</h4>
+        <p>加入大家庭社群，與同業交流，遇到困難隨時有人支援</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="b-icon">🌟</div>
+      <div>
+        <h4>職涯發展機會</h4>
+        <p>表現優異者可晉升為資深陪診員或培訓講師，持續成長</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div style="text-align: center; margin-bottom: 48px;">
+    <span class="section-label">夥伴心聲</span>
+    <h2 class="section-title">陪診員怎麼說</h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote">「加入陪診大家庭後，我能夠繼續發揮護理專業，同時有彈性時間照顧自己的家人。每次陪伴患者順利完成就醫，那種成就感是無可取代的。」</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">林</div>
+        <div class="author-info">
+          <div class="name">林護理師</div>
+          <div class="role">護理師背景 · 陪診員 2 年</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote">「退休後加入陪診大家庭，讓我的醫療經驗繼續發揮價值。平台支援完善，有任何問題都能即時獲得協助，真的很有歸屬感。」</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">陳</div>
+        <div class="author-info">
+          <div class="name">陳照服員</div>
+          <div class="role">長照背景 · 陪診員 1.5 年</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote">「工作時間彈性，收入穩定，最重要的是能真正幫助到有需要的人。陪診大家庭的培訓課程也讓我學到很多，強烈推薦有醫療背景的朋友加入！」</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">王</div>
+        <div class="author-info">
+          <div class="name">王物理治療師</div>
+          <div class="role">復健背景 · 陪診員 8 個月</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div style="text-align: center; margin-bottom: 48px;">
+    <span class="section-label">常見問題</span>
+    <h2 class="section-title">您可能想知道的事</h2>
+  </div>
+  <div class="faq-inner">
+    <div class="faq-item open">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>我需要具備什麼資格才能成為陪診員？</h4>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">
+        我們歡迎具備護理師、照服員、醫療助理、物理治療師、職能治療師、藥師、醫務社工等醫療相關工作背景的人員申請。最重要的是您具備同理心、耐心與良好的溝通能力。
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>陪診員的工作時間如何安排？</h4>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">
+        陪診大家庭提供完全彈性的工作安排，您可以根據自己的時間自由選擇接案。無論是兼職或全職，我們都能配合您的需求。
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>陪診員的薪資待遇如何？</h4>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">
+        薪資依服務類型與時數計算，收入透明公開。表現優秀的陪診員可享有績效獎金與晉升機會。詳細薪資結構請透過 LINE 聯繫我們了解。
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>加入前需要參加培訓嗎？</h4>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">
+        是的，所有新加入的陪診員都需要完成我們的基礎培訓課程，內容包含陪診服務流程、溝通技巧、緊急應變處理等。培訓完成後方可正式接案服務。
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>陪診服務的範圍包含哪些地區？</h4>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">
+        目前主要服務台灣各大都市地區，服務範圍持續擴大中。如需了解您所在地區是否有提供服務，請透過 LINE 與我們聯繫確認。
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>執行陪診任務時有保險保障嗎？</h4>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">
+        是的，陪診大家庭為所有執行任務中的陪診員提供意外保險保障，讓您在服務過程中能安心工作，無後顧之憂。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <span class="section-label">聯絡我們</span>
+      <h3 class="section-title">有任何問題？<br />歡迎聯絡我們</h3>
+      <p>無論您是想了解更多服務詳情，或是有意加入陪診大家庭成為陪診員，都歡迎透過以下方式與我們聯繫。</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="c-icon">💬</div>
+          <span>LINE：<a href="https://line.me/ti/p/VqdhzGY5_z" target="_blank" style="color: var(--teal-600); font-weight: 600;">點此加入官方帳號</a></span>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📘</div>
+          <span>粉絲專頁：陪診大家庭</span>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">⏰</div>
+          <span>服務時間：週一至週日 09:00 – 21:00</span>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <span>服務地區：台灣全區（持續擴展中）</span>
+        </div>
+      </div>
+      <div style="margin-top: 28px;">
+        <a href="https://line.me/ti/p/VqdhzGY5_z" target="_blank" class="line-cta" style="display: inline-flex; width: auto; padding: 14px 28px;">
+          <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:white;"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          立即加入 LINE 諮詢
+        </a>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <h3>傳送訊息給我們</h3>
+      <form onsubmit="submitContact(event)">
+        <div class="form-group">
+          <label>您的姓名 *</label>
+          <input type="text" placeholder="請輸入姓名" required />
+        </div>
+        <div class="form-group">
+          <label>聯絡電話 *</label>
+          <input type="tel" placeholder="請輸入手機號碼" required />
+        </div>
+        <div class="form-group">
+          <label>詢問類型</label>
+          <select>
+            <option>我想了解陪診服務</option>
+            <option>我想成為陪診員</option>
+            <option>合作洽談</option>
+            <option>其他問題</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>訊息內容 *</label>
+          <textarea placeholder="請輸入您想詢問的內容..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">📨 送出訊息</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">🏥 陪診大家庭</div>
+      <p>提供專業、溫暖的陪診服務，由具備醫療工作背景的專業人員組成，守護每一位就醫者的安全與尊嚴。</p>
+      <div style="margin-top: 16px;">
+        <a href="https://line.me/ti/p/VqdhzGY5_z" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; background: #06C755; color: white; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:white;"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          LINE 官方帳號
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>服務項目</h4>
+      <ul>
+        <li><a href="#services">門診陪診服務</a></li>
+        <li><a href="#services">住院陪伴服務</a></li>
+        <li><a href="#services">用藥指導協助</a></li>
+        <li><a href="#services">長者就醫陪伴</a></li>
+        <li><a href="#services">檢查報告解讀</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>加入我們</h4>
+      <ul>
+        <li><a href="#join">招募陪診員</a></li>
+        <li><a href="#qualifications">加入條件</a></li>
+        <li><a href="#benefits">加入福利</a></li>
+        <li><a href="https://line.me/ti/p/VqdhzGY5_z" target="_blank">LINE 諮詢</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>更多資訊</h4>
+      <ul>
+        <li><a href="#about">關於我們</a></li>
+        <li><a href="#testimonials">夥伴心聲</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#contact">聯絡我們</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 陪診大家庭 · 版權所有</span>
+    <span>專業陪診 · 溫暖相伴 · 守護健康</span>
+  </div>
+</footer>
+
+<!-- ══ FLOATING LINE BUTTON ══ -->
+<a href="https://line.me/ti/p/VqdhzGY5_z" target="_blank" class="float-line" aria-label="加入LINE">
+  <div class="float-tooltip">LINE 立即諮詢</div>
+  <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+</a>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Form submit
+  function submitForm(e) {
+    e.preventDefault();
+    alert('感謝您的申請！我們將於 1-2 個工作天內與您聯繫。\n或直接透過 LINE 與我們聯繫以獲得更快速的回覆！');
+    e.target.reset();
+  }
+  function submitContact(e) {
+    e.preventDefault();
+    alert('訊息已送出！我們將盡快回覆您。\n也歡迎直接加入我們的 LINE 官方帳號！');
+    e.target.reset();
+  }
+
+  // Mobile menu (basic toggle)
+  function toggleMobileMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    if (links.style.display === 'flex') {
+      links.style.display = '';
+      cta.style.display = '';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:white;padding:20px 6%;box-shadow:0 4px 20px rgba(0,0,0,.1);gap:16px;';
+      cta.style.cssText = 'display:block;margin:8px 6% 20px;text-align:center;';
+    }
+  }
+
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
